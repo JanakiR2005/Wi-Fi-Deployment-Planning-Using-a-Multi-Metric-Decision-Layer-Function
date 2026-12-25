@@ -106,8 +106,8 @@ Revised in December 2026. The first version (July 2026) set its decision thresho
 | Member | Main focus |
 |---|---|
 | **Janaki R** | Python code: NHI calculation, classification and charts |
-| **V Shreya** | Dataset collection from the NetSim simulations, Documentation |
-| **G R Shivaranjani** | Dataset collection from the NetSim simulations, Documentation |
+| **V Shreya** | Dataset collection from the NetSim simulations |
+| **G R Shivaranjani** | Documentation |
 
 ## Tools
 
