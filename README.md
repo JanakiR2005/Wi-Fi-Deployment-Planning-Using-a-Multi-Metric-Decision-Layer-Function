@@ -9,14 +9,14 @@ Wi-Fi planning often relies on a simple rule, such as a maximum number of users 
 We simulated an IEEE 802.11 network in NetSim with 2 to 20 wireless nodes sending constant bit rate (CBR) traffic to a wired node through one AP. Each node sent 4,950 packets of 512 bytes, about 50 per second. We analysed the results in Python in two ways:
 
 - **Network Health Index (NHI):** combines five metrics into one score from 0 to 10, to compare the simulated networks with each other.
-- **Voice-call decision:** labels each network Suitable, Risky or Unsuitable using fixed delay, jitter and packet loss limits.
+- **Voice-call decision:** labels each network Suitable, Acceptable or Unsuitable using fixed delay, jitter and packet loss limits.
 
 ## Main result
 
 | Nodes | Throughput per node (Mbps) | Delay (ms) | Jitter (ms) | Packet loss (%) | Wi-Fi collisions (%) | NHI | Voice calls |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2 | 0.202 | 0.57 | 0.25 | 1.20 | 7.2 | 10.00 | 🟡 Risky |
-| 4 | 0.199 | 0.89 | 0.51 | 2.99 | 17.5 | 8.68 | 🟡 Risky |
+| 2 | 0.202 | 0.57 | 0.25 | 1.20 | 7.2 | 10.00 | 🟡 Acceptable |
+| 4 | 0.199 | 0.89 | 0.51 | 2.99 | 17.5 | 8.68 | 🟡 Acceptable |
 | 6 | 0.195 | 1.23 | 0.76 | 4.92 | 26.3 | 7.35 | 🔴 Unsuitable |
 | 10 | 0.187 | 1.97 | 1.25 | 8.54 | 39.3 | 4.96 | 🔴 Unsuitable |
 | 14 | 0.181 | 2.83 | 1.76 | 11.71 | 48.4 | 2.82 | 🔴 Unsuitable |
@@ -31,7 +31,7 @@ flowchart LR
     A["NetSim simulation<br/>2, 4, 6, 10, 14, 20 nodes"] --> B["Raw results<br/>data/*.csv"]
     B --> C["Five metrics<br/>throughput, delay, jitter,<br/>packet loss, collision rate"]
     C --> D["Network Health Index<br/>relative score, 0-10"]
-    C --> E["Voice-call decision<br/>Suitable / Risky / Unsuitable"]
+    C --> E["Voice-call decision<br/>Suitable / Acceptable / Unsuitable"]
     D --> F["Charts and results table"]
     E --> F
 ```
@@ -75,8 +75,8 @@ Because the scaling uses the best and worst networks in the dataset, the NHI is 
 | Label | One-way delay | Jitter | Packet loss | Basis |
 |---|---|---|---|---|
 | 🟢 Suitable | up to 150 ms | up to 30 ms | up to 1% | Common VoIP guideline |
-| 🟡 Risky | up to 400 ms | not limited | up to 3% | ITU-T G.1010 |
-| 🔴 Unsuitable | above 400 ms | not limited | above 3% | Fails the Risky limits |
+| 🟡 Acceptable | up to 400 ms | not limited | up to 3% | ITU-T G.1010 |
+| 🔴 Unsuitable | above 400 ms | not limited | above 3% | Fails the Acceptable limits |
 
 These limits are fixed, so a network's label does not depend on the other networks in the dataset.
 
@@ -95,6 +95,7 @@ This reads the files in `data/`, prints the results and saves the charts in `ima
 - The traffic was CBR, not real voice calls.
 - Each network size has one simulation run, so there are no error bars.
 - The delay is only for this small simulated network. Real calls also include codec, buffering and internet delay.
+- Packet loss depends on how many times a node retries after a collision. The NetSim retry limit was not varied, and real Wi-Fi devices may retry more often and lose fewer packets.
 - The base weights in the NHI were chosen by us and have not been validated against user experience.
 
 ## Revision note

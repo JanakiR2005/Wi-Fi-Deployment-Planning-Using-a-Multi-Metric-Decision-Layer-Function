@@ -55,13 +55,13 @@ def load_data(folder='data'):
 # ================================================================
 # 2. VOICE-CALL LIMITS
 # ================================================================
-# Suitable: up to 150 ms one-way delay, 30 ms jitter and 1% loss (common VoIP guideline)
-# Risky:    up to 400 ms one-way delay and 3% loss (ITU-T G.1010)
+# Suitable:   up to 150 ms one-way delay, 30 ms jitter and 1% loss (common VoIP guideline)
+# Acceptable: up to 400 ms one-way delay and 3% loss (ITU-T G.1010)
 SUITABLE_DELAY_MS, SUITABLE_JITTER_MS, SUITABLE_LOSS = 150, 30, 1.0
-RISKY_DELAY_MS, RISKY_LOSS = 400, 3.0
+ACCEPTABLE_DELAY_MS, ACCEPTABLE_LOSS = 400, 3.0
 
-SUITABLE, RISKY, UNSUITABLE = 'Suitable', 'Risky', 'Unsuitable'
-COLORS = {SUITABLE: '#2ecc71', RISKY: '#f1c40f', UNSUITABLE: '#e74c3c'}
+SUITABLE, ACCEPTABLE, UNSUITABLE = 'Suitable', 'Acceptable', 'Unsuitable'
+COLORS = {SUITABLE: '#2ecc71', ACCEPTABLE: '#f1c40f', UNSUITABLE: '#e74c3c'}
 
 
 def classify(row):
@@ -69,8 +69,8 @@ def classify(row):
     if (row['Delay'] <= SUITABLE_DELAY_MS and row['Jitter'] <= SUITABLE_JITTER_MS
             and row['PacketLoss'] <= SUITABLE_LOSS):
         return SUITABLE
-    if row['Delay'] <= RISKY_DELAY_MS and row['PacketLoss'] <= RISKY_LOSS:
-        return RISKY
+    if row['Delay'] <= ACCEPTABLE_DELAY_MS and row['PacketLoss'] <= ACCEPTABLE_LOSS:
+        return ACCEPTABLE
     return UNSUITABLE
 
 
@@ -145,8 +145,8 @@ def make_charts(df):
     plt.figure(figsize=(9, 5))
     plt.plot(df['Nodes'], df['PacketLoss'], 'o-', color='black', label='Packet loss')
     plt.axhspan(0, SUITABLE_LOSS, color=COLORS[SUITABLE], alpha=0.3, label='Suitable')
-    plt.axhspan(SUITABLE_LOSS, RISKY_LOSS, color=COLORS[RISKY], alpha=0.3, label='Risky')
-    plt.axhspan(RISKY_LOSS, 17, color=COLORS[UNSUITABLE], alpha=0.15, label='Unsuitable')
+    plt.axhspan(SUITABLE_LOSS, ACCEPTABLE_LOSS, color=COLORS[ACCEPTABLE], alpha=0.3, label='Acceptable')
+    plt.axhspan(ACCEPTABLE_LOSS, 17, color=COLORS[UNSUITABLE], alpha=0.15, label='Unsuitable')
     plt.title('Packet loss against voice-call limits')
     plt.xlabel('Nodes')
     plt.ylabel('Packet loss (%)')
